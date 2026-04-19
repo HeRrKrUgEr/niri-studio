@@ -1,0 +1,16 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Niri Studio
+Name[fr]=Niri Studio
+GenericName=Niri Configuration Editor
+GenericName[fr]=Éditeur de configuration Niri
+Comment=Visual configuration editor for the Niri Wayland compositor
+Comment[fr]=Éditeur graphique de configuration pour le compositeur Wayland Niri
+Exec=python3 /home/krugz/Documents/post-install-xfce/niri-config-gui/main.py
+Icon=niri-studio
+Terminal=false
+Categories=Settings;System;X-Wayland;
+Keywords=niri;wayland;compositor;config;configuration;tiling;
+StartupNotify=true
+StartupWMClass=niri-studio

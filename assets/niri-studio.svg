@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e1e2e"/>
+      <stop offset="100%" style="stop-color:#313244"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#89b4fa"/>
+      <stop offset="100%" style="stop-color:#cba6f7"/>
+    </linearGradient>
+  </defs>
+  <!-- Background rounded square -->
+  <rect width="128" height="128" rx="22" ry="22" fill="url(#bg)"/>
+  <!-- Window tiles representing niri's tiling WM -->
+  <rect x="14" y="14" width="44" height="60" rx="6" fill="url(#accent)" opacity="0.9"/>
+  <rect x="66" y="14" width="48" height="28" rx="6" fill="#a6e3a1" opacity="0.85"/>
+  <rect x="66" y="48" width="48" height="26" rx="6" fill="#f38ba8" opacity="0.75"/>
+  <!-- Bottom bar representing config sliders -->
+  <rect x="14" y="82" width="100" height="8" rx="4" fill="#45475a"/>
+  <rect x="14" y="82" width="62" height="8" rx="4" fill="url(#accent)" opacity="0.8"/>
+  <circle cx="76" cy="86" r="6" fill="#cdd6f4" stroke="#89b4fa" stroke-width="2"/>
+  <!-- Second slider -->
+  <rect x="14" y="98" width="100" height="8" rx="4" fill="#45475a"/>
+  <rect x="14" y="98" width="38" height="8" rx="4" fill="#a6e3a1" opacity="0.8"/>
+  <circle cx="52" cy="102" r="6" fill="#cdd6f4" stroke="#a6e3a1" stroke-width="2"/>
+  <!-- Third slider -->
+  <rect x="14" y="114" width="100" height="8" rx="4" fill="#45475a"/>
+  <rect x="14" y="114" width="80" height="8" rx="4" fill="#cba6f7" opacity="0.8"/>
+  <circle cx="94" cy="118" r="6" fill="#cdd6f4" stroke="#cba6f7" stroke-width="2"/>
+</svg>
