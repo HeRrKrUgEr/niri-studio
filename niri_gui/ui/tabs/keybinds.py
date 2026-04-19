@@ -79,6 +79,8 @@ NIRI_ACTIONS = [
     # Taille
     ("set-column-width",                   "Définir largeur colonne  [arg: ex. 50% ou -10%]"),
     ("set-window-height",                  "Définir hauteur fenêtre  [arg: ex. 50% ou +10%]"),
+    ("switch-preset-column-width",         "Largeur colonne : preset suivant"),
+    ("switch-preset-column-width-back",    "Largeur colonne : preset précédent"),
     ("expand-column-to-available-width",   "Étirer colonne à la largeur disponible"),
     ("center-column",                      "Centrer la colonne"),
     ("center-visible-columns",             "Centrer les colonnes visibles"),
