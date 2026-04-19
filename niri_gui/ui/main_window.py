@@ -1,5 +1,5 @@
 """
-Fenêtre principale de Niri Config GUI.
+Fenêtre principale de Niri Studio.
 """
 
 from PyQt6.QtWidgets import (
@@ -7,7 +7,8 @@ from PyQt6.QtWidgets import (
     QTabWidget, QPushButton, QLabel, QFrame,
 )
 from PyQt6.QtCore import Qt, QTimer
-from PyQt6.QtGui import QIcon
+from PyQt6.QtGui import QIcon, QFont
+from niri_gui.ui.style import COLOR_OK, COLOR_ERROR
 
 from niri_gui.config.manager import ConfigManager
 from niri_gui.kdl.parser import parse_kdl, KDLNode
@@ -59,35 +60,50 @@ class MainWindow(QMainWindow):
         self.tab_widget.setDocumentMode(True)
         vbox.addWidget(self.tab_widget)
 
+        _ICONS = {
+            "Animations": "⚡",
+            "Démarrage":  "🚀",
+            "Affichage":  "🖥",
+            "Entrée":     "⌨",
+            "Raccourcis": "🔑",
+            "Disposition":"▦",
+            "Divers":     "⚙",
+            "Règles":     "📋",
+        }
+
         for filename, label, TabClass in _TABS:
             tab = TabClass(filename, self.config_manager)
             self._tab_map[filename] = tab
-            self.tab_widget.addTab(tab, label)
+            display = f"  {_ICONS.get(label, '')} {label}  "
+            self.tab_widget.addTab(tab, display)
 
         self._glossary_tab = GlossaryTab()
-        self.tab_widget.addTab(self._glossary_tab, "Glossaire")
+        self.tab_widget.addTab(self._glossary_tab, "  📖 Glossaire  ")
 
         # Barre d'outils inférieure
         bar = QFrame()
-        bar.setFrameShape(QFrame.Shape.StyledPanel)
+        bar.setObjectName("toolbar")
         bar_layout = QHBoxLayout(bar)
-        bar_layout.setContentsMargins(12, 6, 12, 6)
+        bar_layout.setContentsMargins(16, 8, 16, 8)
+        bar_layout.setSpacing(8)
 
         self._status = QLabel("")
+        self._status.setObjectName("status_ok")
         bar_layout.addWidget(self._status)
         bar_layout.addStretch()
 
-        btn_save = QPushButton("Sauvegarder cet onglet")
+        btn_save = QPushButton("💾  Sauvegarder l'onglet")
         btn_save.setToolTip("Sauvegarde uniquement l'onglet actif (crée un .bak automatiquement)")
         btn_save.clicked.connect(self._save_current)
         bar_layout.addWidget(btn_save)
 
-        btn_save_all = QPushButton("Tout sauvegarder")
+        btn_save_all = QPushButton("💾  Tout sauvegarder")
         btn_save_all.setToolTip("Sauvegarde tous les onglets modifiés")
         btn_save_all.clicked.connect(self._save_all)
         bar_layout.addWidget(btn_save_all)
 
         btn_apply = QPushButton("✓  Appliquer & Recharger Niri")
+        btn_apply.setObjectName("btn_apply")
         btn_apply.setToolTip("Sauvegarde tout puis recharge la config Niri via 'niri msg action reload-config'")
         btn_apply.setDefault(True)
         btn_apply.clicked.connect(self._save_and_reload)
@@ -160,8 +176,10 @@ class MainWindow(QMainWindow):
 
     def _set_status(self, text: str, error: bool = False):
         self._status.setText(text)
-        color = "#c0392b" if error else "#27ae60"
-        self._status.setStyleSheet(f"color: {color};")
+        self._status.setObjectName("status_err" if error else "status_ok")
+        # Forcer le re-rendu du style après changement d'objectName
+        self._status.style().unpolish(self._status)
+        self._status.style().polish(self._status)
         QTimer.singleShot(8000, lambda: self._status.setText(""))
 
 

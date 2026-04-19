@@ -32,6 +32,9 @@ def main():
         icon = QIcon(os.path.join(assets_dir, f"{APP_ID}.svg"))
     app.setWindowIcon(icon)
 
+    from niri_gui.ui.style import STYLESHEET
+    app.setStyleSheet(STYLESHEET)
+
     window = MainWindow()
     window.setWindowTitle(APP_NAME)
     window.show()
